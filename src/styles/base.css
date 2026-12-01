@@ -2,7 +2,7 @@
    (src/variants/*.css) sets on html[data-variant]. Nothing here names a colour except through var(). */
 
 :root {
-  --hdr: 72px;
+  --hdr: 56px;
   --gut: clamp(20px, 4vw, 72px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* fallbacks until a look loads (Garba Night) */
@@ -48,9 +48,9 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--header-bg, linear-gradient(var(--bg), transparent)); }
 .is-loading .site-header { opacity: 0; }
 .logo { display: flex; align-items: center; gap: 12px; line-height: 1; }
-.logo img { height: 44px; width: auto; filter: var(--logo-filter, drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3))); }
-.logo span { font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-2); width: 8em; line-height: 1.5; }
-.nav { display: flex; gap: 22px; margin-left: 12px; }
+.logo img { height: 34px; width: auto; filter: var(--logo-filter, drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3))); }
+.logo span { font-family: var(--font-label); font-size: 9px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-2); width: 8em; line-height: 1.45; }
+.nav { display: flex; align-items: center; gap: 20px; margin-left: 8px; }
 .nav a { font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); transition: color 0.3s; }
 .nav a:hover, .nav a.is-active { color: var(--text); }
 .nav a.is-active { box-shadow: 0 2px 0 var(--accent); }
@@ -58,9 +58,9 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .hdr-tools { margin-left: auto; display: flex; align-items: center; gap: 14px; }
 .menu-btn { display: none; font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.9s var(--ease); }
-.sound-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
-.sound-btn i { width: 3px; height: 12px; background: var(--text); border-radius: 2px; animation: eq 1s ease-in-out infinite; }
-.sound-btn i:nth-child(2) { height: 18px; animation-delay: -0.3s; }
+.sound-btn { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
+.sound-btn i { width: 3px; height: 10px; background: var(--text); border-radius: 2px; animation: eq 1s ease-in-out infinite; }
+.sound-btn i:nth-child(2) { height: 15px; animation-delay: -0.3s; }
 .sound-btn i:nth-child(3) { animation-delay: -0.6s; }
 .sound-btn[aria-pressed='false'] i { animation: none; height: 3px; opacity: 0.6; }
 @keyframes eq { 50% { transform: scaleY(0.4); } }
@@ -194,7 +194,7 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .close-gu { font-family: var(--font-gu); font-weight: 700; font-size: clamp(38px, 4.8vw, 92px); line-height: 1.3; color: var(--accent); }
 
 /* ---------- Narrower laptops ---------------------------------------------------------------------- */
-@media (max-width: 1279px) {
+@media (max-width: 1099px) {
   .nav { display: none; }
   .menu-btn { display: block; }
   .nav.is-open { display: grid; position: fixed; inset: var(--hdr) 0 auto; padding: 24px var(--gut) 32px; gap: 18px; background: var(--veil); backdrop-filter: blur(16px); }
@@ -244,3 +244,18 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .bridge { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; font-size: clamp(17px, 1.5vw, 27px); }
 .bridge b { font-family: var(--font-display); font-weight: var(--display-weight); color: var(--accent); }
 .is-scroll .recap { grid-template-columns: 1fr; }
+
+/* ---------- Header: one brand at a time ----------------------------------------------------------
+   A DAVAT | RAVION switch, then only the chapters of the brand on screen; in RAVION the logo becomes its wordmark. */
+.brand-switch { display: inline-flex; padding: 3px; margin-right: 6px; border-radius: var(--radius-pill, 999px); box-shadow: inset 0 0 0 1px var(--line); }
+.nav .brand-switch a { padding: 4px 11px; border-radius: var(--radius-pill, 999px); font-size: 11px; letter-spacing: 0.14em; color: var(--text-2); box-shadow: none; transition: background 0.3s, color 0.3s; }
+html:not(.in-ravion) .nav .bs-davat, .in-ravion .nav .bs-ravion { background: var(--accent); color: var(--on-accent); }
+.nl-ravion, .in-ravion .nl-davat { display: none; }
+.in-ravion .nl-ravion { display: inline; }
+.logo .logo-rv { display: none; width: auto; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 21px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; background: var(--rv-grad, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.in-ravion .logo img, .in-ravion .logo .logo-sub { display: none; }
+.in-ravion .logo .logo-rv { display: block; }
+@media (max-width: 1099px) {
+  .nav.is-open .brand-switch { justify-self: start; }
+  .in-ravion .nav.is-open .nl-ravion { display: block; }
+}

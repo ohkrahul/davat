@@ -23,3 +23,9 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
 - Ruling: copy we wrote (flag): "Davat, in four lines.", the summary bridge "Next · Recruit the next generation: RAVION", "Crack it open / Enter RAVION", "Unleash the roar" as a headline (deck: "THE SHOWDOWN: UNLEASH THE ROAR"), roar/pad button and status lines. "Smarter Togather" kept exactly as the deck spells it.
 - Ruling: never put a CSS transition on transform/opacity of an element GSAP animates (world cards stuck 30 px low at 1280×720) — hover highlight is a glow, not a lift.
 - Checks: SMOKE PASS (dev server, 3 looks × 1440 + 1920: 24 slides; phone 390). scripts/_rvchecks.mjs: crack silent on arrival, sound 26 ms after the click, header in/out with ←; roar with Edge's fake mic peaks 91 and crowns the world, refused mic → hold fallback to 100; beat pad 32 sounds in 2.6 s, Stop and leaving the slide silence it; T keeps the slide and RAVION.
+
+## Round 3 (2026-12-01): header
+- Ruling: (user: "the nav is too big") one brand at a time — a DAVAT | RAVION switch plus only that brand's chapters, short names (Davat: Ask, Category, Consumer, Zone, Summary; RAVION: Mandate, Idea 1, Showdown, Idea 2, Finale); in RAVION the header logo becomes the RAVION wordmark. Nav now fits from 1100 px (menu below that).
+- Ruling: (user: "height small") header 72 → 56 px, logo 44 → 34 px; slides follow --hdr.
+- Deferred (user: "we will update this later"): a RAVION opening distinct from Davat's bottle pop. Options offered: five worlds collide (recommended), go live (creator stream), charge and unleash.
+- Checks: SMOKE PASS on the production build (3 looks × 1440 + 1920, phone 390).
