@@ -8,6 +8,7 @@ import * as rvOpen from './ravion/open.js';
 import * as worlds from './ravion/worlds.js';
 import * as roar from './ravion/roar.js';
 import * as anthem from './ravion/anthem.js';
+import * as ideas from './ideas.js';
 
 // Every slide's build: the shared behaviour (creatives enlarge on hover) plus its own.
 
@@ -82,6 +83,7 @@ function track(tl, el) {
 
 const own = {
   open: open.build, ask, category, playbook, position, consumer, zone: zone.build,
+  'd-film': ideas.film, 'd-arc': track,
   'rv-open': rvOpen.build, 'rv-journey': track, 'rv-anthem-steps': track, 'rv-roar': roar.build, 'rv-anthem': anthem.build,
 };
 
@@ -95,7 +97,7 @@ export function init() {
   rvOpen.init();
   for (const el of slides) {
     slide(el.id, (tl, el) => {
-      const leaves = [scrollMode ? null : zoom(el), own[el.id]?.(tl, el), worlds.build(tl, el)];
+      const leaves = [scrollMode ? null : zoom(el), own[el.id]?.(tl, el), worlds.build(tl, el), ideas.buttons(tl, el)];
       return () => leaves.forEach((f) => f?.());
     });
   }

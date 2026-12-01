@@ -29,3 +29,15 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
 - Ruling: (user: "height small") header 72 → 56 px, logo 44 → 34 px; slides follow --hdr.
 - Deferred (user: "we will update this later"): a RAVION opening distinct from Davat's bottle pop. Options offered: five worlds collide (recommended), go live (creator stream), charge and unleash.
 - Checks: SMOKE PASS on the production build (3 looks × 1440 + 1920, phone 390).
+
+## Round 4 (2026-12-02): Davat ideas (D:\ecco\Davat ideas.pptx)
+- Ruling: 17 new slides between the zone and the summary — "No Davat, No Party": the insight, the platform (funnel), the film (VO line by line; click → end frame), ideas 02–07; then the Jeera King Sugar Free launch: launch line, launch arc (one step per click), Royal Munadi, Halwai Test, #ShakkarSeBreakup, Muh Meetha Bina Shakkar, King's Corner, close. 41 slides in all. Nav adds Ideas and Sugar Free.
+- Ruling: summary rewritten as two columns (masterbrand ideas | Sugar Free launch arc), ECCO-style, then the bridge to RAVION.
+- Ruling: deck numbering used as the deck's top-left headers (02 Sound … 07 In-store); the deck's inner labels disagree on slides 9–10 (05 COMMUNITY / 06 TRADE) — flagged.
+- Ruling: "[100 million]" in the deck (Muh Meetha) shown as "100 million" without brackets — the figure needs checking by the team. Deck slide 2 ("KV") and 20 are empty: skipped; deck 11 ("Davat sugar free launch") folded into the launch-line slide.
+- Ruling: interactive — "Play the sound" (crack, fizz, party's on), the cooler (open the door: crack + a two-bar party beat; Enter works too), "Hear the munadi" (dhol roll).
+- Ruling: the deck uses a "Davat Soft Drinks" logo tile (only 400 px); the site keeps the hi-res "Davat Beverages" badge — flagged.
+- Checks: SMOKE PASS (dev server; 3 looks × 1440 + 1920: 41 slides; phone 390). scripts/_dvchecks.mjs: mnemonic, cooler open/close (click and Enter, slide unchanged), munadi, film (2 stops, end frame on click), arc (4 stops).
+- Ruling: (user added three KVs to the project folder) new "Key visuals" slide after the insight (the deck's empty slide 2): the English KV large, the Gujarati and birthday KVs stacked beside it, each at its own shape. Sources stay out of git (/*.png); the site uses webp copies. The KVs spell the brand "Dawat" (deck, brief and bottles: "Davat") — flagged. 42 slides.
+- Ruling: figures had the browser's default 40 px side margin (the Davat reset missed `figure`) — fixed; pictures on the idea and RAVION slides now use their full column.
+- Ruling (2026-12-02): brand stays spelled **Davat** on the site. The KVs still print "Dawat"; the client will supply KVs with the Davat spelling later, so alt texts say "Davat".

@@ -40,3 +40,5 @@ html[data-variant='ghar'] .rv, html[data-variant='ghar'].in-ravion .site-header,
   --can-a: #ECEEF2; --can-b: #8E95A3; --can-text: #0E0E12;
   --h2: clamp(32px, 3.8vw, 72px);
 }
+
+html[data-variant='ghar'] .slide:not(.rv) { --mock-bg: #2A2118; --mock-text: #F6F1E7; --mock-accent: #F5C45A; --mock-on-accent: #2A2118; }

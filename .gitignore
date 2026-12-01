@@ -6,3 +6,6 @@ scripts/_*.mjs
 
 .vercel
 .env*
+
+# source images dropped in the project root (the site uses the webp copies in public/img)
+/*.png

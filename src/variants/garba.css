@@ -53,3 +53,5 @@ html[data-variant='garba'] .rv, html[data-variant='garba'].in-ravion .site-heade
 }
 html[data-variant='garba'] .rv h2 { text-shadow: 0 0 34px rgba(255, 43, 214, 0.35); }
 html[data-variant='garba'] .slide.rv::after { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px); opacity: 1; -webkit-mask-image: none; mask-image: none; animation: none; }
+
+html[data-variant='garba'] .slide:not(.rv) { --mock-bg: #F5A524; --mock-text: #140F3A; --mock-accent: #B00E28; --mock-on-accent: #FFF6E8; }
