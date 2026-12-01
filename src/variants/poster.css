@@ -1,0 +1,38 @@
+/* Pan-shop Poster: the hand-painted soda signage outside every pan shop. Soda yellow (Davat's own old posters were
+   yellow), red, black outlines, hard offset shadows, tilted stickers, a sunburst. Bungee + Anek Gujarati. */
+@import '@fontsource/bungee/400.css';
+@import '@fontsource/anek-gujarati/700.css';
+@import '@fontsource/anek-gujarati/800.css';
+
+html[data-variant='poster'] {
+  --bg: #FFD21F; --panel: #FFFFFF; --card-bg: #FFFFFF; --line: #111111; --text: #111111; --text-2: #2B2B2B;
+  --accent: #D7261E; --accent-2: #3F7D3A; --on-accent: #FFFFFF; --fizz: #D7261E; --flash: #FFFFFF; --veil: rgba(255, 210, 31, 0.96);
+  --label: #111111; --node-bg: #FFFFFF; --core-text: #111111;
+  --font-display: 'Bungee', Impact, sans-serif; --font-gu: 'Anek Gujarati', sans-serif;
+  --display-weight: 400; --case: uppercase; --track: 0; --lh: 0.98; --radius: 0px; --radius-pill: 0px;
+  --card-shadow: 6px 6px 0 #111111; --img-frame: 3px solid #111111;
+  --c1: rgba(215, 38, 30, 0.55); --c2: rgba(63, 125, 58, 0.5); --c3: rgba(17, 17, 17, 0.2); --c-line: #111111; --c-blend: multiply;
+  --spark-bg: #D7261E; --spark-ring: #111111;
+  --slide-bg: repeating-conic-gradient(from 0deg at 50% 115%, rgba(255, 255, 255, 0.2) 0 5deg, transparent 5deg 10deg), var(--bg);
+  --open-bg: var(--slide-bg);
+  --header-bg: #FFD21F;
+  --h2: clamp(32px, 3.8vw, 72px);
+  --logo-filter: drop-shadow(3px 3px 0 #111111);
+  --logo-filter-big: drop-shadow(8px 8px 0 #111111);
+}
+[data-variant='poster'] .site-header { border-bottom: 3px solid #111111; }
+[data-variant='poster'] .progress { height: 4px; background: #D7261E; }
+[data-variant='poster'] .label { font-weight: 800; }
+[data-variant='poster'] .slide-head .label, [data-variant='poster'] .ask-copy > .label, [data-variant='poster'] .position > .label {
+  justify-self: start; background: #111111; color: #FFD21F; padding: 6px 12px; rotate: -1.5deg;
+}
+[data-variant='poster'] .hub-core { box-shadow: 6px 6px 0 #111111; border: 3px solid #111111; }
+[data-variant='poster'] .node b { box-shadow: 4px 4px 0 #111111; border: 2px solid #111111; }
+[data-variant='poster'] .pillars li.is-lit { background: #FFFFFF; box-shadow: 4px 4px 0 #111111; }
+[data-variant='poster'] .plays li, [data-variant='poster'] .behaviours li, [data-variant='poster'] .takeaway { box-shadow: 6px 6px 0 #111111; }
+[data-variant='poster'] .plays li:nth-child(odd), [data-variant='poster'] .behaviours li:nth-child(odd) { rotate: -1deg; }
+[data-variant='poster'] .plays li:nth-child(even), [data-variant='poster'] .behaviours li:nth-child(even) { rotate: 1deg; }
+[data-variant='poster'] .drivers i, [data-variant='poster'] .manifesto-zone, [data-variant='poster'] .pop-hint { box-shadow: 4px 4px 0 #111111; border: 2px solid #111111; }
+[data-variant='poster'] .stat b, [data-variant='poster'] .wall-line, [data-variant='poster'] .manifesto-gu, [data-variant='poster'] .close-gu { text-shadow: 4px 4px 0 #111111; }
+[data-variant='poster'] .zc b, [data-variant='poster'] .zc span { color: #111111; }
+[data-variant='poster'] .pos-2 { color: #111111; }

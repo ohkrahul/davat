@@ -1,0 +1,38 @@
+/* Garba Night: festive Gujarat after dark. Deep indigo, marigold and bandhani red, mirror-work (abhla) dots that
+   glint, a string of lights over the opener. Fraunces for display, Baloo Bhai 2 for Gujarati. */
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/600-italic.css';
+@import '@fontsource/baloo-bhai-2/700.css';
+
+html[data-variant='garba'] {
+  --bg: #140F3A; --panel: rgba(255, 246, 232, 0.07); --line: rgba(245, 165, 36, 0.3); --text: #FFF6E8; --text-2: #CFC4DC;
+  --accent: #F5A524; --accent-2: #C8102E; --on-accent: #140F3A; --fizz: #FFE2A8; --flash: #F5A524; --veil: rgba(10, 6, 34, 0.92);
+  --font-display: 'Fraunces', Georgia, serif; --font-gu: 'Baloo Bhai 2', sans-serif;
+  --display-weight: 600; --case: none; --track: -0.02em; --lh: 1.02; --radius: 18px;
+  --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --c1: rgba(245, 165, 36, 0.2); --c2: rgba(126, 104, 255, 0.2); --c3: rgba(227, 30, 38, 0.24); --c-line: rgba(255, 246, 232, 0.4);
+  --spark-bg: radial-gradient(circle at 35% 30%, #FFFFFF, #DCDCEA 40%, #8D8DAA 72%); --spark-ring: #F5A524;
+  --mirror: radial-gradient(circle, rgba(255, 246, 232, 0.55) 0 1.6px, transparent 2.6px) 0 0 / 44px 44px;
+  --slide-bg: radial-gradient(90% 60% at 50% 118%, rgba(200, 16, 46, 0.3), transparent 60%), radial-gradient(55% 45% at 92% -8%, rgba(245, 165, 36, 0.2), transparent 62%), var(--bg);
+  --open-bg: radial-gradient(70% 55% at 50% 100%, rgba(245, 165, 36, 0.32), transparent 65%), radial-gradient(90% 60% at 10% 0%, rgba(200, 16, 46, 0.25), transparent 60%), var(--bg);
+  --header-bg: linear-gradient(rgba(20, 15, 58, 0.95), transparent);
+  --h2: clamp(36px, 4.4vw, 84px);
+}
+/* mirror-work dots along the top and bottom edges of every slide, glinting slowly */
+[data-variant='garba'] .slide::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--mirror); opacity: 0.09;
+  -webkit-mask-image: linear-gradient(#000, transparent 22%, transparent 78%, #000); mask-image: linear-gradient(#000, transparent 22%, transparent 78%, #000);
+  animation: glint 6s ease-in-out infinite;
+}
+@keyframes glint { 50% { opacity: 0.16; } }
+/* a string of festival lights across the opener */
+[data-variant='garba'] .open::before {
+  content: ''; position: absolute; left: -2vw; right: -2vw; top: calc(var(--hdr) + 1vh); height: 46px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 70%, #FFD27A 0 4px, rgba(255, 210, 122, 0.45) 5px, transparent 11px) 0 0 / 54px 46px repeat-x;
+  filter: drop-shadow(0 0 6px rgba(245, 165, 36, 0.8));
+  animation: twinkle 2.4s steps(2) infinite;
+}
+@keyframes twinkle { 50% { opacity: 0.72; } }
+[data-variant='garba'] h2 em, [data-variant='garba'] .pos-1 em { color: var(--accent); }
+[data-variant='garba'] .manifesto-sub { font-family: 'Fraunces', Georgia, serif; }
+@media (prefers-reduced-motion: reduce) { [data-variant='garba'] .slide::after, [data-variant='garba'] .open::before { animation: none; } }

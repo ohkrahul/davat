@@ -1,0 +1,26 @@
+{
+  "name": "davat-build-up",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4174 --strictPort",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anek-gujarati": "^5.3.0",
+    "@fontsource/baloo-bhai-2": "^5.3.0",
+    "@fontsource/bungee": "^5.3.0",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/hind-vadodara": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "vite": "^8.4.0"
+  }
+}
