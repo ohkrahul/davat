@@ -1,0 +1,139 @@
+/* RAVION section layouts. Colours only through tokens: each look sets its RAVION tokens on .rv (and on the header
+   while html.in-ravion) in src/variants/<look>.css, so the section restyles with no switching code. */
+@import '@fontsource/unbounded/700.css';
+@import '@fontsource/unbounded/800.css';
+@import '@fontsource/rubik-mono-one/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+
+.rv { --world: var(--accent); }
+.rv-lede { font-size: clamp(14px, 1.05vw, 19px); line-height: 1.55; max-width: 64ch; color: var(--text-2); }
+.rv-strong { color: var(--text); font-weight: 600; }
+.rv-big { font-size: clamp(34px, 4.6vw, 92px); max-width: 19ch; }
+.rv-big em { font-style: normal; color: var(--accent); }
+.rv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+.rv-split { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; column-gap: 4vw; }
+.rv-split h2 { font-size: clamp(28px, 3.2vw, 60px); }
+.rv-shot { justify-self: center; }
+.rv-shot .frame { aspect-ratio: var(--ar); width: min(100%, calc(68vh * var(--ar))); background: #000000; }
+.rv-stack .rv-shot .frame { width: min(100%, calc(46vh * var(--ar))); }
+.rv-stack .slide-head { max-width: 90ch; }
+
+/* ---------- Crack it open ------------------------------------------------------------- */
+.rv-open { display: block; padding: 0; cursor: pointer; }
+.rv-flood { position: absolute; inset: 0; z-index: 0; background: var(--slide-bg); }
+.rv-can { position: absolute; left: 50%; top: 53%; width: min(24vh, 16vw); translate: -50% -50%; z-index: 2; }
+.can-svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.4)); }
+.can-word { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 30px; letter-spacing: 0.04em; fill: var(--can-text, #FFFFFF); }
+.can-sub { font-family: var(--font-label); font-size: 11px; font-weight: 800; letter-spacing: 0.42em; fill: var(--can-text, #FFFFFF); opacity: 0.85; }
+.can-wing { fill: var(--can-text, #FFFFFF); opacity: 0.9; }
+.rv-title { position: absolute; left: var(--gut); top: 52%; translate: 0 -50%; z-index: 2; display: grid; gap: 2vh; }
+.rv-wordmark { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(64px, 10.5vw, 210px); line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; background: var(--rv-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
+.rv-sub { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, 2.1vw, 40px); color: var(--text); text-transform: var(--case); }
+
+/* ---------- Five worlds (insight, build, UGC) -------------------------------------------- */
+.worlds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2vw; }
+.worlds li { position: relative; display: grid; gap: 1vh; align-content: start; padding: 2.2vh 1.1vw 2vh; border-radius: var(--radius); background: var(--card-bg, var(--panel)); box-shadow: inset 0 0 0 1px var(--line); border-top: 5px solid var(--w); cursor: pointer; transition: box-shadow 0.35s; } /* no transform transition: GSAP moves the card */
+/* dim the contents, never the card: GSAP animates the card's opacity, and a CSS transition on it corrupts GSAP's target */
+.worlds li > * { transition: opacity 0.35s; }
+.worlds b { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(13px, 1.05vw, 19px); line-height: 1.1; color: var(--world-text, var(--w)); }
+.worlds p { font-size: clamp(12.5px, 0.95vw, 16px); line-height: 1.45; color: var(--text-2); }
+.has-world .worlds li:not(.is-on) > * { opacity: 0.35; }
+.worlds li.is-on { box-shadow: inset 0 0 0 2px var(--w), 0 0 0 3px color-mix(in srgb, var(--w) 45%, transparent), 0 18px 44px color-mix(in srgb, var(--w) 38%, transparent); }
+.slide.rv.has-world { background: radial-gradient(70% 60% at 50% 112%, color-mix(in srgb, var(--world) 30%, transparent), transparent 70%), var(--slide-bg); }
+.worlds.stack { grid-template-columns: 1fr; gap: 0.9vh; }
+.worlds.stack li { grid-template-columns: 11em 1fr; align-items: baseline; padding: 1.3vh 1vw; border-top: 0; border-left: 5px solid var(--w); }
+
+/* ---------- Journeys (phases, anthem steps) ---------------------------------------------- */
+.track, .steps3 { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6vw; }
+.steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.track::before, .steps3::before { content: ''; position: absolute; left: 0; right: 0; top: 22px; height: 3px; background: var(--rv-grad); opacity: 0.55; }
+.track li, .steps3 li { position: relative; display: grid; gap: 1vh; align-content: start; padding-top: 54px; }
+.track li::before, .steps3 li::before { content: ''; position: absolute; top: 12px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); }
+.ph-n { font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--label, var(--accent)); }
+.track b, .steps3 b { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(17px, 1.6vw, 30px); line-height: 1.05; }
+.track small { font-size: clamp(12.5px, 0.95vw, 16px); color: var(--text-2); }
+.steps3 p { font-size: clamp(13px, 1vw, 17px); line-height: 1.5; color: var(--text-2); max-width: 44ch; }
+
+/* ---------- Phase 4: build ----------------------------------------------------------------- */
+.rv-build { gap: 2.2vh; }
+.rv-build h2 { font-size: clamp(24px, 2.6vw, 50px); }
+.rv-callout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(22px, 2.5vw, 48px); color: var(--accent); }
+
+/* ---------- Phase 4: the roar ---------------------------------------------------------------- */
+.rv-roar { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: center; column-gap: 4vw; }
+.rv-roar h2 { font-size: clamp(30px, 3.6vw, 68px); }
+.rv-reward { display: grid; gap: 0.6vh; padding: 1.6vh 1.2vw; border-left: 4px solid var(--accent); background: var(--card-bg, var(--panel)); font-size: clamp(13px, 1vw, 17px); line-height: 1.5; }
+.roar { display: grid; gap: 2vh; }
+.meters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1vw; align-items: end; }
+.meters li { --lvl: 0; display: grid; gap: 1vh; justify-items: center; text-align: center; }
+.meter { position: relative; width: 100%; height: min(40vh, 24vw); border-radius: var(--radius); background: var(--card-bg, var(--panel)); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.meter i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--lvl) * 100%); background: linear-gradient(to top, var(--w), color-mix(in srgb, var(--w) 45%, #FFFFFF)); }
+.meter .db { position: absolute; left: 0; right: 0; top: 8px; z-index: 1; font-family: var(--font-display); font-size: clamp(16px, 1.5vw, 28px); color: var(--text); font-variant-numeric: tabular-nums; }
+.meters b { font-size: 12.5px; font-weight: 800; color: var(--world-text, var(--w)); }
+.roar-btn { padding: 8px 14px; border-radius: var(--radius-pill, 999px); background: var(--w); color: #0B0614; font-weight: 800; font-size: 13px; touch-action: none; user-select: none; }
+.is-live .meter { box-shadow: inset 0 0 0 2px var(--w), 0 0 34px var(--w); }
+.is-champ .meter { box-shadow: inset 0 0 0 3px var(--w); }
+.roar-status { font-size: 14px; color: var(--text-2); }
+.champ { justify-self: start; display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-radius: var(--radius); background: var(--w); color: #0B0614; }
+.champ[hidden] { display: none; }
+.champ .label { color: inherit; }
+.champ-name { font-family: var(--font-display); font-size: clamp(18px, 1.7vw, 30px); text-transform: uppercase; }
+
+/* ---------- Idea 2 ----------------------------------------------------------------------------- */
+.rv-idea2 { justify-items: start; gap: 3vh; }
+.rv-idea2 .rv-big { font-size: clamp(28px, 3.4vw, 66px); max-width: 28ch; }
+.rv-tagline { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(20px, 2vw, 38px); background: var(--rv-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- The beat pad ------------------------------------------------------------------------- */
+.rv-anthem { align-content: start; padding-top: calc(var(--hdr) + 2.4vh); gap: 1.8vh; }
+.rv-anthem h2 { font-size: clamp(24px, 2.6vw, 50px); }
+.rv-anthem .rv-lede { max-width: 120ch; font-size: clamp(12.5px, 0.92vw, 16px); }
+.pad { display: grid; gap: 1.8vh; }
+.banks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1vw; }
+.bank { display: grid; gap: 5px; align-content: start; }
+.bank b { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: 13px; color: var(--world-text, var(--w)); }
+.bank-brand { --w: var(--accent); }
+.bank button { text-align: left; padding: 6px 10px; border-radius: calc(var(--radius) * 0.6); background: var(--card-bg, var(--panel)); box-shadow: inset 0 0 0 1px var(--line), inset 4px 0 0 var(--w); font-size: clamp(11px, 0.8vw, 14px); line-height: 1.25; }
+.bank button:hover { box-shadow: inset 0 0 0 1px var(--w), inset 4px 0 0 var(--w); }
+.seq { display: grid; gap: 1vh; }
+.seq-bar { display: flex; align-items: center; gap: 16px; }
+.seq-play { padding: 10px 22px; border-radius: var(--radius-pill, 999px); background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: 14px; }
+.seq-play[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.seq-info { font-size: 12px; color: var(--text-2); }
+.seq-grid { display: grid; gap: 4px; }
+.seq-row { display: grid; grid-template-columns: 12em repeat(16, minmax(0, 1fr)); gap: 4px; align-items: center; }
+.seq-row span { overflow: hidden; font-size: 11.5px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; color: var(--world-text, var(--w)); }
+.cell { height: min(3.2vh, 26px); border-radius: 4px; background: var(--card-bg, var(--panel)); box-shadow: inset 0 0 0 1px var(--line); transition: transform 0.08s; }
+.cell:nth-child(4n + 2) { box-shadow: inset 0 0 0 1px var(--line), inset 0 -3px 0 var(--line); } /* the first step of each beat */
+.cell[aria-pressed='true'] { background: var(--w); box-shadow: none; }
+.cell.is-now { outline: 2px solid var(--text); outline-offset: -2px; }
+.is-playing .cell.is-now[aria-pressed='true'] { transform: scale(1.12); }
+
+/* ---------- Drop + add your beat, finale ------------------------------------------------------------ */
+.rv-drop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4vw; align-items: center; }
+.drop-a, .drop-b { display: grid; gap: 1.6vh; align-content: center; }
+.rv-h3 { font-size: clamp(26px, 2.8vw, 54px); }
+.rv-finale { gap: 2.6vh; }
+.finale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2vw; }
+.finale li { position: relative; padding: 2.4vh 1.2vw 2vh; overflow: hidden; border-radius: var(--radius); background: var(--card-bg, var(--panel)); box-shadow: inset 0 0 0 1px var(--line); font-size: clamp(13px, 1vw, 17px); line-height: 1.45; }
+.finale li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--rv-grad); }
+
+/* ---------- Close: both brands ------------------------------------------------------------------- */
+.close-brands { display: flex; align-items: center; gap: 3vw; }
+.close-brands .close-logo { width: min(26vw, 420px); }
+.close-x { font-family: var(--font-display); font-size: clamp(40px, 4vw, 80px); color: var(--text-2); }
+.close-rv .rv-wordmark { font-size: clamp(56px, 7vw, 140px); }
+
+/* ---------- Phones: one scrolling page -------------------------------------------------------------- */
+.is-scroll .rv-pair, .is-scroll .rv-split, .is-scroll .rv-roar, .is-scroll .rv-drop { display: grid; grid-template-columns: 1fr; }
+.is-scroll .worlds, .is-scroll .track, .is-scroll .steps3, .is-scroll .finale, .is-scroll .banks { grid-template-columns: 1fr; }
+.is-scroll .worlds.stack li { grid-template-columns: 1fr; }
+.is-scroll .meter { height: 30vh; }
+.is-scroll .seq-row { grid-template-columns: 5.5em repeat(16, minmax(0, 1fr)); gap: 2px; }
+.is-scroll .seq-row span { font-size: 9px; }
+.is-scroll .rv-open { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.is-scroll .rv-can { position: relative; left: auto; top: auto; translate: none; width: 38vw; }
+.is-scroll .rv-title { position: relative; left: auto; top: auto; translate: none; text-align: center; justify-items: center; }
+.is-scroll .rv-shot .frame { width: 100%; }
+.is-scroll .close-brands { flex-direction: column; }

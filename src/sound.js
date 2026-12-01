@@ -231,3 +231,89 @@ export function cue(tl, fn, pos) {
   }
   tl.call(() => direction.get(tl).forward && fn(), null, pos);
 }
+
+// ---- RAVION: the anthem's sound worlds, schedulable on a beat (`at` = AudioContext time) -----------------------
+
+/** The audio context (the click that calls this is the gesture that unlocks it). */
+export function context() {
+  unlock();
+  return ac;
+}
+export const isMuted = () => muted;
+
+/** One shaped sound at `at`: a filtered noise burst, or an oscillator with an optional pitch glide. */
+function hit(at, { noise: isNoise = false, f = 1000, f2, q = 1, filt = 'bandpass', wave = 'sine', dur = 0.08, gain = 0.4, attack = 0.002 }) {
+  let src;
+  const nodes = [];
+  if (isNoise) {
+    src = noise(dur + 0.06);
+    const fl = filter(filt, f, q);
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, at + dur);
+    nodes.push(fl);
+  } else {
+    src = ac.createOscillator();
+    src.type = wave;
+    src.frequency.setValueAtTime(f, at);
+    if (f2) src.frequency.exponentialRampToValueAtTime(f2, at + dur);
+  }
+  const g = ac.createGain();
+  [src, ...nodes, g].reduce((a, b) => a.connect(b));
+  g.connect(ac.destination);
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(gain, at + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  src.start(at);
+  src.stop(at + dur + 0.08);
+}
+const notes = (at, freqs, gap, opts) => freqs.forEach((f, i) => hit(at + i * gap, { f, ...opts }));
+
+function speak(at) {
+  const say = () => {
+    if (muted) return;
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance('Ravion!');
+      Object.assign(u, { rate: 1.05, pitch: 0.75, volume: 1 });
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+  };
+  // the voice can't be scheduled on the audio clock: start it when the beat arrives, and add a stab so it always lands
+  setTimeout(say, Math.max(0, (at - ac.currentTime) * 1000 - 60));
+  hit(at, { wave: 'sawtooth', f: 220, f2: 330, dur: 0.22, gain: 0.12 });
+}
+
+export const sounds = {
+  // Gaming
+  keys: (at) => (hit(at, { noise: true, filt: 'highpass', f: 4000, dur: 0.03, gain: 0.35 }), hit(at + 0.04, { noise: true, filt: 'highpass', f: 4500, dur: 0.025, gain: 0.2 })),
+  mouse: (at) => hit(at, { noise: true, f: 2600, q: 2.5, dur: 0.02, gain: 0.45 }),
+  pad: (at) => (hit(at, { wave: 'square', f: 240, dur: 0.05, gain: 0.08 }), hit(at, { noise: true, f: 1800, q: 2, dur: 0.02, gain: 0.25 })),
+  levelUp: (at) => notes(at, [523, 659, 784, 1046], 0.06, { wave: 'square', dur: 0.08, gain: 0.07 }),
+  victory: (at) => notes(at, [784, 988, 1175, 1568], 0.09, { wave: 'triangle', dur: 0.2, gain: 0.14 }),
+  // Fashion
+  snip: (at) => (hit(at, { noise: true, f: 5200, q: 3, dur: 0.03, gain: 0.5 }), hit(at + 0.06, { noise: true, f: 4200, q: 3, dur: 0.035, gain: 0.45 })),
+  sew: (at) => [0, 0.045, 0.09, 0.135].forEach((d) => hit(at + d, { noise: true, f: 1900, q: 4, dur: 0.025, gain: 0.3 })),
+  heel: (at) => (hit(at, { noise: true, f: 1300, q: 5, dur: 0.05, gain: 0.5 }), hit(at, { f: 420, f2: 200, dur: 0.06, gain: 0.25 })),
+  hanger: (at) => (hit(at, { wave: 'triangle', f: 1850, dur: 0.14, gain: 0.08 }), hit(at + 0.03, { wave: 'triangle', f: 2650, dur: 0.1, gain: 0.06 })),
+  shutter: (at) => (hit(at, { noise: true, filt: 'highpass', f: 2200, dur: 0.035, gain: 0.45 }), hit(at + 0.055, { noise: true, filt: 'highpass', f: 1800, dur: 0.03, gain: 0.3 })),
+  // Music
+  scratch: (at) => (hit(at, { noise: true, f: 700, f2: 2800, q: 5, dur: 0.12, gain: 0.55 }), hit(at + 0.13, { noise: true, f: 2600, f2: 800, q: 5, dur: 0.1, gain: 0.45 })),
+  sticks: (at) => (hit(at, { noise: true, filt: 'highpass', f: 3200, dur: 0.04, gain: 0.45 }), hit(at, { f: 1900, dur: 0.025, gain: 0.12 })),
+  guitar: (at) => (hit(at, { wave: 'sawtooth', f: 196, dur: 0.6, gain: 0.07 }), hit(at + 0.015, { wave: 'triangle', f: 294, dur: 0.55, gain: 0.07 })),
+  piano: (at) => (hit(at, { wave: 'triangle', f: 523, dur: 0.5, gain: 0.16 }), hit(at, { f: 1046, dur: 0.3, gain: 0.04 })),
+  micTap: (at) => (hit(at, { f: 130, f2: 55, dur: 0.12, gain: 0.55 }), hit(at, { noise: true, filt: 'lowpass', f: 600, dur: 0.05, gain: 0.3 })),
+  kick: (at) => hit(at, { f: 150, f2: 42, dur: 0.32, gain: 0.95, attack: 0.003 }),
+  // Sports & Fitness, Travel (the deck lists no sounds for these two; a ball and a whoosh stand in)
+  bounce: (at) => (hit(at, { f: 210, f2: 80, dur: 0.13, gain: 0.6 }), hit(at, { noise: true, f: 900, q: 1.5, dur: 0.04, gain: 0.35 })),
+  whistle: (at) => (hit(at, { f: 2700, dur: 0.26, gain: 0.09 }), hit(at, { f: 2745, dur: 0.26, gain: 0.07 })),
+  whoosh: (at) => hit(at, { noise: true, f: 300, f2: 3400, q: 1.2, dur: 0.38, gain: 0.4, attack: 0.12 }),
+  // RAVION
+  crack: (at) => (hit(at, { noise: true, filt: 'highpass', f: 3000, dur: 0.018, gain: 0.85, attack: 0.001 }), hit(at + 0.012, { noise: true, f: 6500, q: 0.8, dur: 0.38, gain: 0.32, attack: 0.01 })),
+  pour: (at) => hit(at, { noise: true, f: 5200, q: 0.7, dur: 0.55, gain: 0.22, attack: 0.04 }),
+  callout: (at) => speak(at),
+};
+
+/** Play a named sound now (or at an AudioContext time), unless muted or audio isn't unlocked yet. */
+export function play(name, at) {
+  if (!ready()) return;
+  sounds[name]?.(at ?? ac.currentTime + 0.01);
+}

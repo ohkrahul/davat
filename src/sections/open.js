@@ -7,7 +7,7 @@ import { pop, fizz, cue } from '../sound.js';
 // the cap back on.
 
 /** Bubbles rising from the neck for ~1.8 s, drawn on the slide's canvas. Colour: the look's --fizz. */
-function burst(canvas, from) {
+export function burst(canvas, from) {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const r = canvas.getBoundingClientRect();
   canvas.width = r.width * dpr;

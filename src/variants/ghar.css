@@ -25,3 +25,18 @@ html[data-variant='ghar'] {
 [data-variant='ghar'] .site-header { box-shadow: 0 1px 0 var(--line); }
 [data-variant='ghar'] .manifesto-sub { font-style: normal; }
 [data-variant='ghar'] .zone-core strong { color: var(--accent); }
+
+/* ==================== RAVION · Studio Chrome (paired with Modern Ghar) ====================
+   Cool studio white, ink and magenta, a chrome can; Space Grotesk; calm, precise motion. */
+html[data-variant='ghar'] .rv, html[data-variant='ghar'].in-ravion .site-header, html[data-variant='ghar'].in-ravion .present-hud, html[data-variant='ghar'].in-ravion .flash {
+  --bg: #F1F1F4; --panel: #FFFFFF; --card-bg: #FFFFFF; --line: rgba(14, 14, 18, 0.14); --text: #0E0E12; --text-2: #54546A;
+  --accent: #E5007E; --accent-2: #0E0E12; --on-accent: #FFFFFF; --label: #E5007E; --fizz: #E5007E; --flash: #FFFFFF;
+  --veil: rgba(241, 241, 244, 0.95); --world-text: #0E0E12;
+  --font-display: 'Space Grotesk', sans-serif; --display-weight: 700; --case: none; --track: -0.045em; --lh: 0.98; --radius: 16px;
+  --card-shadow: 0 20px 44px rgba(14, 14, 18, 0.08), 0 0 0 1px rgba(14, 14, 18, 0.08);
+  --slide-bg: radial-gradient(70% 60% at 100% 0%, rgba(229, 0, 126, 0.09), transparent 60%), linear-gradient(180deg, #F7F7F9, #EAEAF0);
+  --header-bg: linear-gradient(rgba(247, 247, 249, 0.96), rgba(247, 247, 249, 0.7));
+  --rv-grad: linear-gradient(90deg, #0E0E12 10%, #E5007E 90%);
+  --can-a: #ECEEF2; --can-b: #8E95A3; --can-text: #0E0E12;
+  --h2: clamp(32px, 3.8vw, 72px);
+}

@@ -232,3 +232,15 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   .sound-btn i, .pop-hint::after, .hub-core::after, .spoke i::after { animation: none !important; }
 }
+
+/* ---------- 8 Summary ------------------------------------------------------------------------------- */
+.summary { gap: 3vh; }
+.recap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4vw; }
+.recap li { display: grid; gap: 1.2vh; align-content: start; padding: 2.6vh 1.3vw; border-radius: var(--radius); background: var(--card-bg, var(--panel)); box-shadow: inset 0 0 0 1px var(--line); border: var(--img-frame); }
+.recap .p-n { font-size: clamp(28px, 2.6vw, 48px); }
+.recap b { font-weight: 800; font-size: clamp(15px, 1.15vw, 20px); }
+.recap p { font-size: clamp(13px, 1.02vw, 17px); line-height: 1.5; color: var(--text-2); }
+.recap-gu { display: block; margin-top: 0.8vh; font-family: var(--font-gu); font-weight: 700; font-size: 1.2em; color: var(--accent); }
+.bridge { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; font-size: clamp(17px, 1.5vw, 27px); }
+.bridge b { font-family: var(--font-display); font-weight: var(--display-weight); color: var(--accent); }
+.is-scroll .recap { grid-template-columns: 1fr; }

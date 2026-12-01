@@ -36,3 +36,20 @@ html[data-variant='garba'] {
 [data-variant='garba'] h2 em, [data-variant='garba'] .pos-1 em { color: var(--accent); }
 [data-variant='garba'] .manifesto-sub { font-family: 'Fraunces', Georgia, serif; }
 @media (prefers-reduced-motion: reduce) { [data-variant='garba'] .slide::after, [data-variant='garba'] .open::before { animation: none; } }
+
+/* ==================== RAVION · Ultraviolet (paired with Garba Night) ====================
+   UV black, electric magenta and acid lime, from the deck's own images. Unbounded, neon glow, scanlines. */
+html[data-variant='garba'] .rv, html[data-variant='garba'].in-ravion .site-header, html[data-variant='garba'].in-ravion .present-hud, html[data-variant='garba'].in-ravion .flash {
+  --bg: #0B0614; --panel: rgba(255, 255, 255, 0.05); --card-bg: rgba(255, 255, 255, 0.045); --line: rgba(255, 43, 214, 0.3);
+  --text: #F6F0FF; --text-2: #BFB3D9; --accent: #FF2BD6; --accent-2: #C6FF3D; --on-accent: #0B0614; --label: #C6FF3D;
+  --fizz: #C6FF3D; --flash: #FF2BD6; --veil: rgba(8, 3, 16, 0.92);
+  --font-display: 'Unbounded', sans-serif; --display-weight: 800; --case: uppercase; --track: -0.01em; --lh: 1; --radius: 14px;
+  --card-shadow: 0 0 0 1px rgba(255, 43, 214, 0.25), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --slide-bg: radial-gradient(60% 55% at 88% -5%, rgba(255, 43, 214, 0.28), transparent 60%), radial-gradient(55% 50% at 0% 105%, rgba(61, 123, 255, 0.24), transparent 60%), var(--bg);
+  --header-bg: linear-gradient(rgba(11, 6, 20, 0.95), transparent);
+  --rv-grad: linear-gradient(90deg, #FFD400, #FF2E9A 45%, #9B4DFF);
+  --can-a: #FF2BD6; --can-b: #4B00B5; --can-text: #FFFFFF;
+  --h2: clamp(26px, 3.1vw, 60px);
+}
+html[data-variant='garba'] .rv h2 { text-shadow: 0 0 34px rgba(255, 43, 214, 0.35); }
+html[data-variant='garba'] .slide.rv::after { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px); opacity: 1; -webkit-mask-image: none; mask-image: none; animation: none; }

@@ -24,7 +24,7 @@ html[data-variant='poster'] {
 [data-variant='poster'] .progress { height: 4px; background: #D7261E; }
 [data-variant='poster'] .label { font-weight: 800; }
 [data-variant='poster'] .slide-head .label, [data-variant='poster'] .ask-copy > .label, [data-variant='poster'] .position > .label {
-  justify-self: start; background: #111111; color: #FFD21F; padding: 6px 12px; rotate: -1.5deg;
+  justify-self: start; background: #111111; color: var(--bg); padding: 6px 12px; rotate: -1.5deg;
 }
 [data-variant='poster'] .hub-core { box-shadow: 6px 6px 0 #111111; border: 3px solid #111111; }
 [data-variant='poster'] .node b { box-shadow: 4px 4px 0 #111111; border: 2px solid #111111; }
@@ -36,3 +36,26 @@ html[data-variant='poster'] {
 [data-variant='poster'] .stat b, [data-variant='poster'] .wall-line, [data-variant='poster'] .manifesto-gu, [data-variant='poster'] .close-gu { text-shadow: 4px 4px 0 #111111; }
 [data-variant='poster'] .zc b, [data-variant='poster'] .zc span { color: #111111; }
 [data-variant='poster'] .pos-2 { color: #111111; }
+
+/* ==================== RAVION · Sticker Bomb (paired with Pan-shop Poster) ====================
+   Acid lime, black ink, magenta, halftone dots; Rubik Mono One; stickers slapped on with hard shadows. */
+html[data-variant='poster'] .rv, html[data-variant='poster'].in-ravion .site-header, html[data-variant='poster'].in-ravion .present-hud, html[data-variant='poster'].in-ravion .flash {
+  --bg: #C6FF3D; --panel: #FFFFFF; --card-bg: #FFFFFF; --line: #0B0B0B; --text: #0B0B0B; --text-2: #1E1E1E;
+  --accent: #FF2BD6; --accent-2: #0B0B0B; --on-accent: #FFFFFF; --label: #0B0B0B; --fizz: #FF2BD6; --flash: #FFFFFF;
+  --veil: rgba(198, 255, 61, 0.96); --world-text: #0B0B0B;
+  --font-display: 'Rubik Mono One', sans-serif; --display-weight: 400; --case: uppercase; --track: -0.02em; --lh: 1.02;
+  --radius: 0px; --radius-pill: 0px; --card-shadow: 6px 6px 0 #0B0B0B; --img-frame: 3px solid #0B0B0B;
+  --slide-bg: radial-gradient(circle, rgba(11, 11, 11, 0.13) 1.3px, transparent 1.9px) 0 0 / 14px 14px, var(--bg);
+  --header-bg: #C6FF3D;
+  --rv-grad: linear-gradient(90deg, #FF2BD6, #8A2BFF);
+  --can-a: #FF2BD6; --can-b: #0B0B0B; --can-text: #FFFFFF;
+  --h2: clamp(24px, 2.8vw, 54px);
+}
+html[data-variant='poster'] .rv .worlds li, html[data-variant='poster'] .rv .recap li, html[data-variant='poster'] .rv .finale li { border: 2px solid #0B0B0B; box-shadow: 5px 5px 0 #0B0B0B; }
+html[data-variant='poster'] .rv .worlds li { border-top: 7px solid var(--w); }
+html[data-variant='poster'] .rv .worlds.stack li { border-top: 2px solid #0B0B0B; border-left: 8px solid var(--w); }
+html[data-variant='poster'] .rv .worlds li:nth-child(odd) { rotate: -1.4deg; }
+html[data-variant='poster'] .rv .worlds li:nth-child(even) { rotate: 1.1deg; }
+html[data-variant='poster'] .rv .meter, html[data-variant='poster'] .rv .bank button, html[data-variant='poster'] .rv .cell { box-shadow: inset 0 0 0 2px #0B0B0B; }
+html[data-variant='poster'] .rv .cell[aria-pressed='true'] { box-shadow: inset 0 0 0 2px #0B0B0B; }
+html[data-variant='poster'] .rv-wordmark { text-shadow: none; filter: drop-shadow(6px 6px 0 #0B0B0B); }

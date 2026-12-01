@@ -4,6 +4,10 @@ import { hoverZoom } from '../zoom.js';
 import { fizz, cue } from '../sound.js';
 import * as open from './open.js';
 import * as zone from './zone.js';
+import * as rvOpen from './ravion/open.js';
+import * as worlds from './ravion/worlds.js';
+import * as roar from './ravion/roar.js';
+import * as anthem from './ravion/anthem.js';
 
 // Every slide's build: the shared behaviour (creatives enlarge on hover) plus its own.
 
@@ -68,7 +72,18 @@ function consumer(tl, el) {
   config.enter(tl, [el.querySelector('.behaviours .label'), ...el.querySelectorAll('.behaviours li')], 'behaviours');
 }
 
-const own = { open: open.build, ask, category, playbook, position, consumer, zone: zone.build };
+/** RAVION journeys (phases, anthem steps): the first arrives with the slide, each click brings the next. */
+function track(tl, el) {
+  [...el.querySelectorAll('.track li, .steps3 li')].forEach((li, i) => {
+    if (i) tl.addLabel('p' + i, '>');
+    config.enter(tl, [li], i ? 'p' + i : 0.5);
+  });
+}
+
+const own = {
+  open: open.build, ask, category, playbook, position, consumer, zone: zone.build,
+  'rv-open': rvOpen.build, 'rv-journey': track, 'rv-anthem-steps': track, 'rv-roar': roar.build, 'rv-anthem': anthem.build,
+};
 
 function zoom(el) {
   const items = [...el.querySelectorAll('.zoomable')];
@@ -77,9 +92,10 @@ function zoom(el) {
 
 export function init() {
   open.init();
+  rvOpen.init();
   for (const el of slides) {
     slide(el.id, (tl, el) => {
-      const leaves = [scrollMode ? null : zoom(el), own[el.id]?.(tl, el)];
+      const leaves = [scrollMode ? null : zoom(el), own[el.id]?.(tl, el), worlds.build(tl, el)];
       return () => leaves.forEach((f) => f?.());
     });
   }
