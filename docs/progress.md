@@ -73,4 +73,5 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
     - The client can type their own and press Send.
   - **Code:** in src/sections/pratik.js. The deck now ignores keys typed into inputs. To keep one option, delete the other two `<section>`s and their entries in `own` (slides.js).
   - **Lines I wrote:** the invite list (party · city), "Accepted ✓", "Rajkot · He's on his way.", "Davat bot · try it", "Knock knock…", "Surprise! 🎉", "One party gets a guest they'll never forget." (from the old bot card), "The surprise visit", "Davat invite", the sample invite ("Kitty party · Vadodara · Saturday, 8 pm · Aao na, bhai! Davat chilled hai, bas aap missing ho."), "Sent ✓".
+- **No Pratik Gandhi No party: the client chose the opening door** (user). The Davat inbox and Make-your-invite options are removed, along with their code and styles. One slide remains (slide 15): the door, with the team's new grey-suit photo of Pratik Gandhi (500×500 cutout on white, shown whole) behind it. Option tags are gone.
 

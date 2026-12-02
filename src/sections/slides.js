@@ -76,7 +76,7 @@ function track(tl, el) {
 const own = {
   open: open.build, ask, category, playbook, position, consumer, zone: zone.build,
   'd-film': ideas.film, 'd-arc': track,
-  'd-pratik': pratik.inbox, 'd-pratik-knock': pratik.knock, 'd-pratik-invite': pratik.invite,
+  'd-pratik': pratik.knock,
   'rv-open': rvOpen.build, 'rv-journey': track, 'rv-anthem-steps': track, 'rv-roar': roar.build, 'rv-anthem': anthem.build,
 };
 
