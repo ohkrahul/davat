@@ -86,4 +86,4 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
   - **RAVION Idea 1 ("Five worlds…"):** the image is now the team's "Ravion Unleashed.png" (the three real cans under the eagle). The old five-can rv-kv.webp stays in the repo, unused.
   - **Brand positioning h2** (user; first edited in dist/index.html): "…no brand distinctly owns social occasions in Gujarat." (was "the party occasion").
   - **KVs:** the birthday KV is now "Davat Mozzy Mango Birthday Party.png", and the Gujarati KV is "abc.png" (the team's latest). The older files are replaced.
-
+  - **RAVION Phase 3 (Unleash Your Tribe):** the image is now the team's "Steps.png" (Buy / Scan / Unlock with the three real cans), same 3:1 frame.
