@@ -56,4 +56,5 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
   - Idea 1 card: Phases 01–04 with the deck's notes.
   - Idea 2 card: Steps 1–3 and the finale.
   - All copy is from the deck. 43 slides total.
+- **No Pratik Gandhi No party** (team note): Pratik Gandhi's photo (the team's still, 623×779, uncropped) now sits on the right above the Davat bot card, aligned to its left edge.
 
