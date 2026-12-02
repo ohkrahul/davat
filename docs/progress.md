@@ -57,4 +57,20 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
   - Idea 2 card: Steps 1–3 and the finale.
   - All copy is from the deck. 43 slides total.
 - **No Pratik Gandhi No party** (team note): Pratik Gandhi's photo (the team's still, 623×779, uncropped) now sits on the right above the Davat bot card, aligned to its left edge.
+- **No Pratik Gandhi No party: three options for the client** (user: build all three; the client picks one and the other two go). Slides 15–17, each tagged "Option A/B/C of 3", with the same idea copy on the left.
+  - **A · Davat inbox:**
+    - Click 1: 8 invites flood in around his photo and the count climbs to 12,480.
+    - Click 2: "Birthday · Rajkot" is picked and stamped ACCEPTED.
+    - Click 3: "Rajkot · He's on his way.", confetti, fizz and dhol.
+    - The Davat bot box is live: type a party and city, Send, and it flies into the pile (+1).
+  - **B · Knock knock:**
+    - A society-flat door (A-402) with a marigold toran and party light under it.
+    - Click 1: knock knock. Click 2: the door swings open on him: "Surprise! 🎉", confetti, crack + fizz + party beat.
+    - Clicking the door works too.
+  - **C · Make your invite:**
+    - A live invite card on his photo follows the form (party, city, when, why).
+    - Click 1: a sample types itself in. Click 2: it's sent (stamp + whoosh).
+    - The client can type their own and press Send.
+  - **Code:** in src/sections/pratik.js. The deck now ignores keys typed into inputs. To keep one option, delete the other two `<section>`s and their entries in `own` (slides.js).
+  - **Lines I wrote:** the invite list (party · city), "Accepted ✓", "Rajkot · He's on his way.", "Davat bot · try it", "Knock knock…", "Surprise! 🎉", "One party gets a guest they'll never forget." (from the old bot card), "The surprise visit", "Davat invite", the sample invite ("Kitty party · Vadodara · Saturday, 8 pm · Aao na, bhai! Davat chilled hai, bas aap missing ho."), "Sent ✓".
 

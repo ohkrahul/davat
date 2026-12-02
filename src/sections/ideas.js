@@ -21,7 +21,7 @@ function munadi() {
 }
 
 /** Two bars of party beat at 120 BPM: kick, hats, a slap on 2 and 4. */
-function partyBeat(bars = 2) {
+export function partyBeat(bars = 2) {
   if (isMuted()) return;
   const ac = context();
   const t0 = ac.currentTime + 0.05;

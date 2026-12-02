@@ -8,6 +8,7 @@ import * as worlds from './ravion/worlds.js';
 import * as roar from './ravion/roar.js';
 import * as anthem from './ravion/anthem.js';
 import * as ideas from './ideas.js';
+import * as pratik from './pratik.js';
 
 // Every slide's build: the shared behaviour (creatives enlarge on hover) plus its own.
 
@@ -75,6 +76,7 @@ function track(tl, el) {
 const own = {
   open: open.build, ask, category, playbook, position, consumer, zone: zone.build,
   'd-film': ideas.film, 'd-arc': track,
+  'd-pratik': pratik.inbox, 'd-pratik-knock': pratik.knock, 'd-pratik-invite': pratik.invite,
   'rv-open': rvOpen.build, 'rv-journey': track, 'rv-anthem-steps': track, 'rv-roar': roar.build, 'rv-anthem': anthem.build,
 };
 

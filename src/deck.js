@@ -226,6 +226,7 @@ function listen() {
 
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey || dialogOpen()) return;
+    if (e.target.closest?.('input, textarea, select')) return; // typing an invite keeps the slide
     if (e.key === 'p' || e.key === 'P') return void (hud.hidden = !hud.hidden);
     if (e.key === 't' || e.key === 'T') return void config.switchVariant?.();
     if (e.key === 'Home') return void (e.preventDefault(), go(0));
