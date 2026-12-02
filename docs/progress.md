@@ -75,4 +75,9 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
   - **Lines I wrote:** the invite list (party · city), "Accepted ✓", "Rajkot · He's on his way.", "Davat bot · try it", "Knock knock…", "Surprise! 🎉", "One party gets a guest they'll never forget." (from the old bot card), "The surprise visit", "Davat invite", the sample invite ("Kitty party · Vadodara · Saturday, 8 pm · Aao na, bhai! Davat chilled hai, bas aap missing ho."), "Sent ✓".
 - **No Pratik Gandhi No party: the client chose the opening door** (user). The Davat inbox and Make-your-invite options are removed, along with their code and styles. One slide remains (slide 15): the door, with the team's new grey-suit photo of Pratik Gandhi (500×500 cutout on white, shown whole) behind it. Option tags are gone.
 - **The film slide (slide 11)** (user): the "This is how India parties" key-visual image is replaced by the team's film, "davat music opt 1.mp4" (51 s, 1920×1080, 125 MB). It is encoded for the web at 1280×720, 9 MB, with sound. Poster frame and normal play controls; sound starts when it is played. It stops when you leave the slide. The film's controls keep the space key. The image file dv-kv.webp stays in the repo, unused.
+- **RAVION real assets** (team: "change the logo and the opening can; take the red one"):
+  - The opener's drawn SVG can is now the real RAVION Classic can ("Ravion Classic (1).png", a cutout). The crack and flood still start from its lid.
+  - The eagle icon ("Ravion Icon Logo.png", trimmed to its edges) now appears in the RAVION header, above the opener's RAVION title, and on the close.
+  - The name "RAVION" stays as type beside it: no wordmark file was supplied. The chrome lettering only exists on the cans and on POSTER _2.png, not as a cut-out. If the team sends it, swap the type for it.
+  - The Jamun can and the poster are not used yet.
 

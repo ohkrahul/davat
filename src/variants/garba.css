@@ -48,7 +48,6 @@ html[data-variant='garba'] .rv, html[data-variant='garba'].in-ravion .site-heade
   --slide-bg: radial-gradient(60% 55% at 88% -5%, rgba(255, 43, 214, 0.28), transparent 60%), radial-gradient(55% 50% at 0% 105%, rgba(61, 123, 255, 0.24), transparent 60%), var(--bg);
   --header-bg: linear-gradient(rgba(11, 6, 20, 0.95), transparent);
   --rv-grad: linear-gradient(90deg, #FFD400, #FF2E9A 45%, #9B4DFF);
-  --can-a: #FF2BD6; --can-b: #4B00B5; --can-text: #FFFFFF;
   --h2: clamp(26px, 3.1vw, 60px);
 }
 html[data-variant='garba'] .rv h2 { text-shadow: 0 0 34px rgba(255, 43, 214, 0.35); }

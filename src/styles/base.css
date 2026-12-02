@@ -250,7 +250,8 @@ html:not(.in-ravion) .nav .bs-davat, .in-ravion .nav .bs-ravion { background: va
 .in-ravion .nl-ravion { display: inline; }
 .logo .logo-rv { display: none; width: auto; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 21px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; background: var(--rv-grad, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .in-ravion .logo img, .in-ravion .logo .logo-sub { display: none; }
-.in-ravion .logo .logo-rv { display: block; }
+.in-ravion .logo .logo-rv { display: flex; align-items: center; gap: 6px; }
+.in-ravion .logo .logo-rv img { display: block; height: 34px; width: auto; } /* the eagle icon */
 @media (max-width: 1099px) {
   .nav.is-open .brand-switch { justify-self: start; }
   .in-ravion .nav.is-open .nl-ravion { display: block; }

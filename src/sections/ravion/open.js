@@ -40,7 +40,7 @@ export function build(tl, el) {
       { clipPath: () => { const [x, y] = tabAt(); return `circle(150% at ${x}px ${y}px)`; }, duration: 1.1, ease: 'power2.in', immediateRender: false }, 'crack+=0.15')
     // the header joins RAVION as the flood covers it; going back puts it back
     .to({}, { duration: 0.01, onComplete: () => html.classList.add('in-ravion'), onReverseComplete: () => html.classList.remove('in-ravion') }, 'crack+=0.7')
-    .to(can, { scale: scrollMode ? 0.9 : 0.62, x: () => (scrollMode ? 0 : innerWidth * 0.26), duration: 1, ease: 'expo.inOut' }, 'crack+=0.9')
+    .to(can, { scale: scrollMode ? 0.9 : 0.85, x: () => (scrollMode ? 0 : innerWidth * 0.26), duration: 1, ease: 'expo.inOut' }, 'crack+=0.9')
     .to(title.children, { opacity: 1, duration: 0.01, stagger: 0.18 }, 'crack+=1.1')
     .fromTo(title.children, { y: 40, scale: 0.9 }, { y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.18, immediateRender: false }, 'crack+=1.1');
 }

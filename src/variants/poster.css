@@ -48,7 +48,6 @@ html[data-variant='poster'] .rv, html[data-variant='poster'].in-ravion .site-hea
   --slide-bg: radial-gradient(circle, rgba(11, 11, 11, 0.13) 1.3px, transparent 1.9px) 0 0 / 14px 14px, var(--bg);
   --header-bg: #C6FF3D;
   --rv-grad: linear-gradient(90deg, #FF2BD6, #8A2BFF);
-  --can-a: #FF2BD6; --can-b: #0B0B0B; --can-text: #FFFFFF;
   --h2: clamp(24px, 2.8vw, 54px);
 }
 html[data-variant='poster'] .rv .worlds li, html[data-variant='poster'] .rv .recap li, html[data-variant='poster'] .rv .finale li, html[data-variant='poster'] .rv .sum-col { border: 2px solid #0B0B0B; box-shadow: 5px 5px 0 #0B0B0B; }

@@ -22,11 +22,12 @@
 /* ---------- Crack it open ------------------------------------------------------------- */
 .rv-open { display: block; padding: 0; cursor: pointer; }
 .rv-flood { position: absolute; inset: 0; z-index: 0; background: var(--slide-bg); }
-.rv-can { position: absolute; left: 50%; top: 53%; width: min(24vh, 16vw); translate: -50% -50%; z-index: 2; }
-.can-svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.4)); }
-.can-word { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 30px; letter-spacing: 0.04em; fill: var(--can-text, #FFFFFF); }
-.can-sub { font-family: var(--font-label); font-size: 11px; font-weight: 800; letter-spacing: 0.42em; fill: var(--can-text, #FFFFFF); opacity: 0.85; }
-.can-wing { fill: var(--can-text, #FFFFFF); opacity: 0.9; }
+.rv-can { position: absolute; left: 50%; top: 53%; width: min(19vh, 13vw); translate: -50% -50%; z-index: 2; }
+.can-img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.4)); } /* the real Classic can */
+.can-tab { position: absolute; left: 50%; top: 2%; width: 30%; height: 3%; translate: -50% 0; } /* where the crack and the flood start */
+.rv-icon { width: min(24vw, 250px); height: auto; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.35)); }
+.close-rv { display: grid; justify-items: center; gap: 1vh; }
+.close-rv .rv-icon { width: min(16vw, 220px); }
 .rv-title { position: absolute; left: var(--gut); top: 52%; translate: 0 -50%; z-index: 2; display: grid; gap: 2vh; }
 .rv-wordmark { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(64px, 10.5vw, 210px); line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; background: var(--rv-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
 .rv-sub { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, 2.1vw, 40px); color: var(--text); text-transform: var(--case); }
