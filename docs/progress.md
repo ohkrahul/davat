@@ -51,4 +51,9 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
 - **Opener cap:** the cap now hops up in view and tumbles down to rest left of the bottle. Before, it shot off past the header and faded, which read as "cut off". Ruling: it lands left so it stays clear of the presenter bar.
 - **The Category slide:** removed the "And Davat?" moment (team: no meaning in the current flow). The brand wall stays. The slide is now a single build.
 - **Order:** Brand positioning ("While the category celebrates togetherness…") now comes after the consumer insight and before the venn (Zone): Consumer → Positioning → Zone.
+- **RAVION summary** (user ask): new slide 42 "Summary · RAVION" after the grand finale, before the shared close, with a "Summary" link in the RAVION nav. It uses the Davat summary's two-card layout.
+  - Heading: the Creative Mandate line.
+  - Idea 1 card: Phases 01–04 with the deck's notes.
+  - Idea 2 card: Steps 1–3 and the finale.
+  - All copy is from the deck. 43 slides total.
 

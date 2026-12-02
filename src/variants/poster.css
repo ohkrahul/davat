@@ -51,7 +51,7 @@ html[data-variant='poster'] .rv, html[data-variant='poster'].in-ravion .site-hea
   --can-a: #FF2BD6; --can-b: #0B0B0B; --can-text: #FFFFFF;
   --h2: clamp(24px, 2.8vw, 54px);
 }
-html[data-variant='poster'] .rv .worlds li, html[data-variant='poster'] .rv .recap li, html[data-variant='poster'] .rv .finale li { border: 2px solid #0B0B0B; box-shadow: 5px 5px 0 #0B0B0B; }
+html[data-variant='poster'] .rv .worlds li, html[data-variant='poster'] .rv .recap li, html[data-variant='poster'] .rv .finale li, html[data-variant='poster'] .rv .sum-col { border: 2px solid #0B0B0B; box-shadow: 5px 5px 0 #0B0B0B; }
 html[data-variant='poster'] .rv .worlds li { border-top: 7px solid var(--w); }
 html[data-variant='poster'] .rv .worlds.stack li { border-top: 2px solid #0B0B0B; border-left: 8px solid var(--w); }
 html[data-variant='poster'] .rv .worlds li:nth-child(odd) { rotate: -1.4deg; }
