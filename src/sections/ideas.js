@@ -1,5 +1,4 @@
 import gsap from 'gsap';
-import { config } from '../deck.js';
 import { context, play, fizz, dhol, isMuted } from '../sound.js';
 
 // Davat ideas: the film's VO arriving line by line, the sound mnemonic, the munadi's dhol, and the cooler whose door
@@ -38,10 +37,6 @@ export function partyBeat(bars = 2) {
 const SOUNDS = { mnemonic, munadi };
 
 export function film(tl, el) {
-  const lines = [...el.querySelectorAll('.vo li')];
-  tl.from(lines, { opacity: 0, y: 16, duration: 0.5, ease: 'power3.out', stagger: 0.55 }, 0.5)
-    .addLabel('end', '>+0.2');
-  config.enter(tl, [el.querySelector('.endframe')], 'end');
   const v = el.querySelector('.film-vid');
   return () => v.pause(); // the film stops when the slide goes
 }

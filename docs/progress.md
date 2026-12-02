@@ -80,4 +80,10 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
   - The eagle icon ("Ravion Icon Logo.png", trimmed to its edges) now appears in the RAVION header, above the opener's RAVION title, and on the close.
   - The name "RAVION" stays as type beside it: no wordmark file was supplied. The chrome lettering only exists on the cans and on POSTER _2.png, not as a cut-out. If the team sends it, swap the type for it.
   - The Jamun can and the poster are not used yet.
+- **Team notes (2026-12-02, afternoon):**
+  - **Order:** Consumer → Brand positioning → **The film** → Consumer · Category · Brand (Zone). The film used to sit among the ideas.
+  - **The film slide shows only the film:** the VO lines, chip and end-frame card are gone (and their styles), and the film is as large as the screen allows.
+  - **RAVION Idea 1 ("Five worlds…"):** the image is now the team's "Ravion Unleashed.png" (the three real cans under the eagle). The old five-can rv-kv.webp stays in the repo, unused.
+  - **Brand positioning h2** (user; first edited in dist/index.html): "…no brand distinctly owns social occasions in Gujarat." (was "the party occasion").
+  - **KVs:** the birthday KV is now "Davat Mozzy Mango Birthday Party.png", and the Gujarati KV is "abc.png" (the team's latest). The older files are replaced.
 

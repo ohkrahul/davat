@@ -296,13 +296,10 @@ html:not(.in-ravion) .nav .bs-davat, .in-ravion .nav .bs-ravion { background: va
 .funnel-shot { justify-self: center; }
 .funnel-shot .frame { aspect-ratio: 0.8; width: min(100%, calc(70vh * 0.8)); background: transparent; box-shadow: none; border: 0; }
 
-.vo { display: grid; gap: 0.5vh; }
-.vo li { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(20px, 2vw, 38px); line-height: 1.15; }
-.vo .vo-hit { color: var(--accent); }
-.endframe { display: grid; gap: 0.5vh; padding: 1.6vh 1.2vw; border-left: 4px solid var(--accent); background: var(--card-bg, var(--panel)); }
-.endframe-line { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: uppercase; font-size: clamp(18px, 1.6vw, 30px); }
 .film-vid { width: 100%; height: 100%; object-fit: contain; background: #000000; }
-.d-film .idea-shot .frame { width: min(100%, calc(58vh * 1.777)); }
+.d-film { justify-items: center; } /* the film alone, as big as the screen allows */
+.d-film .idea-shot { justify-self: center; width: 100%; }
+.d-film .idea-shot .frame { width: min(100%, calc((100vh - var(--hdr) - 18vh) * 1.777)); margin: 0 auto; }
 
 .d-sf { justify-items: start; gap: 2.4vh; }
 .sf-master { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(20px, 2vw, 38px); }
