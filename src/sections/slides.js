@@ -1,7 +1,6 @@
 import gsap from 'gsap';
 import { slide, config, scrollMode } from '../deck.js';
 import { hoverZoom } from '../zoom.js';
-import { fizz, cue } from '../sound.js';
 import * as open from './open.js';
 import * as zone from './zone.js';
 import * as rvOpen from './ravion/open.js';
@@ -30,23 +29,15 @@ function ask(tl, el) {
   return () => ctl.abort();
 }
 
-/** The Category: the eight brands pile in and get loud. Click → everything goes quiet: "And Davat?" */
+/** The Category: the eight brands pile in and get loud. */
 function category(tl, el) {
   const cards = [...el.querySelectorAll('.brand-card')];
   const head = el.querySelector('.cat-head');
-  const quiet = el.querySelector('.wall-quiet');
   cards.forEach((c) => gsap.set(c, { rotation: parseFloat(c.style.getPropertyValue('--r')) || 0 }));
   tl.from(head.children, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.1 }, 0);
   cards.forEach((c, i) => tl.from(c, { opacity: 0, scale: 0.6, y: 140, duration: 0.9, ease: 'back.out(1.4)' }, 0.3 + i * 0.12));
   // the noise: the whole wall jitters (odd repeat + yoyo ends where it started)
   tl.to(cards, { x: () => gsap.utils.random(-12, 12), y: () => gsap.utils.random(-8, 8), duration: 0.06, repeat: 9, yoyo: true, ease: 'none' }, 1.9);
-  if (scrollMode) return void tl.from(quiet.children, { y: 30, opacity: 0, duration: 1, ease: 'power3.out' }, 2.4);
-  tl.addLabel('quiet', 2.6);
-  cue(tl, () => fizz(1.1), 'quiet+=0.01');
-  tl.to(cards, { opacity: 0.12, scale: 0.94, filter: 'blur(5px)', duration: 1, ease: 'power2.inOut' }, 'quiet')
-    .to(head, { opacity: 0.15, duration: 0.8 }, 'quiet')
-    .to(quiet, { autoAlpha: 1, duration: 0.6 }, 'quiet+=0.6')
-    .from(quiet.children, { y: 30, opacity: 0, scale: 0.9, duration: 1, ease: 'back.out(1.6)' }, 'quiet+=0.6');
 }
 
 /** Playbook: four plays; click → the category takeaway. */

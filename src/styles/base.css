@@ -138,8 +138,6 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .bc-text b { display: block; font-weight: 800; font-size: clamp(13px, 1vw, 17px); }
 .bc-text q { display: block; margin: 4px 0 6px; font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); font-size: clamp(14px, 1.15vw, 21px); line-height: 1.1; color: var(--accent); quotes: '“' '”'; }
 .bc-text p { font-size: clamp(11px, 0.8vw, 14px); line-height: 1.4; color: var(--text-2); }
-.wall-quiet { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; text-align: center; visibility: hidden; pointer-events: none; }
-.wall-line { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--case); letter-spacing: var(--track); font-size: clamp(64px, 9.5vw, 180px); line-height: 1; color: var(--accent); }
 
 /* ---------- 3 Playbook ------------------------------------------------------------------------ */
 .plays { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6vw; }
@@ -219,8 +217,6 @@ main { position: fixed; top: 0; left: 0; right: 0; will-change: transform; }
 .is-scroll .node b { font-size: 10px; padding: 6px 10px; white-space: normal; max-width: 26vw; }
 .is-scroll .brands, .is-scroll .plays, .is-scroll .stats, .is-scroll .behaviours ul { grid-template-columns: 1fr; }
 .is-scroll .brand-card .frame { height: 120px; }
-.is-scroll .wall-quiet { position: static; visibility: visible; }
-.is-scroll .wall-line { font-size: clamp(48px, 14vw, 90px); }
 .is-scroll .zone-title { position: static; }
 .is-scroll .circles { position: relative; inset: auto; height: min(150vw, 640px); }
 .is-scroll .zc, .is-scroll .zone-core, .is-scroll .sparks { top: 50%; }

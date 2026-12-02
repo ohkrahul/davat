@@ -33,7 +33,7 @@ html[data-variant='poster'] {
 [data-variant='poster'] .plays li:nth-child(odd), [data-variant='poster'] .behaviours li:nth-child(odd) { rotate: -1deg; }
 [data-variant='poster'] .plays li:nth-child(even), [data-variant='poster'] .behaviours li:nth-child(even) { rotate: 1deg; }
 [data-variant='poster'] .drivers i, [data-variant='poster'] .manifesto-zone, [data-variant='poster'] .pop-hint { box-shadow: 4px 4px 0 #111111; border: 2px solid #111111; }
-[data-variant='poster'] .stat b, [data-variant='poster'] .wall-line, [data-variant='poster'] .manifesto-gu, [data-variant='poster'] .close-gu { text-shadow: 4px 4px 0 #111111; }
+[data-variant='poster'] .stat b, [data-variant='poster'] .manifesto-gu, [data-variant='poster'] .close-gu { text-shadow: 4px 4px 0 #111111; }
 [data-variant='poster'] .zc b, [data-variant='poster'] .zc span { color: #111111; }
 [data-variant='poster'] .pos-2 { color: #111111; }
 

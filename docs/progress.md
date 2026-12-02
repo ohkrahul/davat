@@ -41,3 +41,14 @@ Plan: C:\Users\Admin\.claude\plans\unified-greeting-muffin.md (approved 2026-12-
 - Ruling: (user added three KVs to the project folder) new "Key visuals" slide after the insight (the deck's empty slide 2): the English KV large, the Gujarati and birthday KVs stacked beside it, each at its own shape. Sources stay out of git (/*.png); the site uses webp copies. The KVs spell the brand "Dawat" (deck, brief and bottles: "Davat") — flagged. 42 slides.
 - Ruling: figures had the browser's default 40 px side margin (the Davat reset missed `figure`) — fixed; pictures on the idea and RAVION slides now use their full column.
 - Ruling (2026-12-02): brand stays spelled **Davat** on the site. The KVs still print "Dawat"; the client will supply KVs with the Davat spelling later, so alt texts say "Davat".
+
+## Round 5 (2026-12-02, team notes)
+- **Key visuals:** replaced with the team's corrected files, which carry the Davat spelling; the Gujarati KV also has the corrected bottle shape.
+  - "Davat Jeera King Party Advertisement" → dv-kv-main
+  - "Davat Jeera Gujarati Party Celebration" → dv-kv-gujarati
+  - "Davat Mango Birthday Party" → dv-kv-birthday
+- **Logo:** re-cut from the IndiaMART source. The old cutout had sliced off the top of the white oval and its green border when the Hindi line was removed. The new one (1238×808) keeps the full oval and the ® on its dark disc. It is used on the opener, header, hub, cooler and close.
+- **Opener cap:** the cap now hops up in view and tumbles down to rest left of the bottle. Before, it shot off past the header and faded, which read as "cut off". Ruling: it lands left so it stays clear of the presenter bar.
+- **The Category slide:** removed the "And Davat?" moment (team: no meaning in the current flow). The brand wall stays. The slide is now a single build.
+- **Order:** Brand positioning ("While the category celebrates togetherness…") now comes after the consumer insight and before the venn (Zone): Consumer → Positioning → Zone.
+

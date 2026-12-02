@@ -74,8 +74,9 @@ export function build(tl, el) {
     if (!reduced) burst(canvas, neck());
   }, 'pop+=0.01');
   tl.to(hint, { opacity: 0, scale: 0.9, duration: 0.25 }, 'pop')
-    .to(cap, { y: () => -innerHeight * 0.7, x: () => innerWidth * 0.12, rotation: 260, duration: 0.9, ease: 'power2.out' }, 'pop')
-    .to(cap, { opacity: 0, duration: 0.3 }, 'pop+=0.6')
+    // the cap hops up in view, then tumbles down to rest left of the bottle, clear of the presenter bar (flying off-screen read as "cut off")
+    .to(cap, { y: () => -innerHeight * 0.14, x: () => -bottle.offsetWidth * 0.45, rotation: -150, duration: 0.4, ease: 'power2.out' }, 'pop')
+    .to(cap, { y: () => bottle.offsetHeight - cap.offsetHeight, x: () => -bottle.offsetWidth * 0.95, rotation: -200, duration: 0.7, ease: 'bounce.out' }, 'pop+=0.4')
     .fromTo(bottle, { rotation: 0 }, { keyframes: { rotation: [-4, 3, -2, 0] }, duration: 0.45, ease: 'none' }, 'pop');
   if (!scrollMode) tl.to(bottle, { x: () => innerWidth * 0.2, duration: 1.1, ease: 'expo.inOut' }, 'pop+=0.5');
   tl.to(brand.children, { opacity: 1, duration: 0.01, stagger: 0.25 }, 'pop+=0.7')
