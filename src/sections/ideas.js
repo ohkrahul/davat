@@ -42,6 +42,8 @@ export function film(tl, el) {
   tl.from(lines, { opacity: 0, y: 16, duration: 0.5, ease: 'power3.out', stagger: 0.55 }, 0.5)
     .addLabel('end', '>+0.2');
   config.enter(tl, [el.querySelector('.endframe')], 'end');
+  const v = el.querySelector('.film-vid');
+  return () => v.pause(); // the film stops when the slide goes
 }
 
 export function buttons(tl, el) {

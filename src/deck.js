@@ -232,7 +232,7 @@ function listen() {
     if (e.key === 'Home') return void (e.preventDefault(), go(0));
     if (e.key === 'End') return void (e.preventDefault(), go(slides.length - 1));
     const dir = FORWARD.has(e.key) ? 1 : BACK.has(e.key) ? -1 : 0;
-    if (!dir || ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a'))) return; // let buttons work
+    if (!dir || ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a, video'))) return; // let buttons and the film's own controls work
     e.preventDefault();
     dir > 0 ? next() : prev();
   });
